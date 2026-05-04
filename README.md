@@ -95,11 +95,7 @@ This will start both the frontend (Vite) and backend (Express) servers concurren
 http://localhost:5173
 ```
 
-### Demo Credentials
 
-**Admin Account:**
-- Email: `admin@rifaslux.com`
-- Password: `admin123`
 
 **Customer Account:**
 - Register a new account or use any email with 6+ character password
