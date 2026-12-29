@@ -77,9 +77,11 @@ const useStore = create<StoreState>()(
           (i) => i.product.id === item.product.id && i.size === item.size && i.color === item.color
         );
         if (existingIndex >= 0) {
-          const newCart = [...cart];
-          newCart[existingIndex].quantity += item.quantity;
-          set({ cart: newCart });
+          set({
+            cart: cart.map((i, idx) =>
+              idx === existingIndex ? { ...i, quantity: i.quantity + item.quantity } : i
+            ),
+          });
         } else {
           set({ cart: [...cart, item] });
         }
