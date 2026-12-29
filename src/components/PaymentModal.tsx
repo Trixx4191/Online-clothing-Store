@@ -17,7 +17,7 @@ export default function PaymentModal({ amount, onClose, onSuccess }: PaymentModa
   const [provider, setProvider] = useState<Provider | null>(null);
   const [phone, setPhone] = useState('');
   const [error, setError] = useState('');
-  const { user, addOrder, cart } = useStore();
+  const { user, addOrder, cart, getCartTotal } = useStore();
 
   const providers: { id: Provider; name: string; color: string; logo: string }[] = [
     { id: 'mtn', name: 'MTN MoMo', color: '#ffcc00', logo: 'M' },
@@ -51,7 +51,8 @@ export default function PaymentModal({ amount, onClose, onSuccess }: PaymentModa
         userId: user?.id || 'guest',
         items: cart,
         total: amount,
-        shipping: amount > 500 ? 0 : 30,
+        // amount already includes shipping, so derive it from the cart subtotal
+        shipping: getCartTotal() > 500 ? 0 : 30,
         status: 'confirmed' as const,
         paymentStatus: 'completed' as const,
         paymentMethod: (provider === 'mtn' ? 'momo' : provider === 'telecel' ? 'telecel' : 'card') as 'momo' | 'telecel' | 'card',
